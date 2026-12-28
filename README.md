@@ -4,7 +4,7 @@
 
 `Hörbuch` · `Hörspiel` · `Text-to-Speech` · `Sprechskript` · `mehrere Sprecher` · `PDF` · `EPUB` · `Desktop-App`
 
-<!-- BILD 1 -->
+![Text importieren](docs/bilder/1-text-import.png)
 
 ## So geht's
 
@@ -14,7 +14,7 @@
 4. **Vertonen** – Block für Block
 5. **Schneiden und exportieren** – WAV, MP3, FLAC
 
-<!-- BILD 2 -->
+![Figuren und Stimmen](docs/bilder/2-figuren-stimmen.png)
 
 ## Das kann die App
 
@@ -24,7 +24,7 @@
 - Zeitleiste für den Hörbuchschnitt
 - Projekte als ZIP sichern
 
-<!-- BILD 3 -->
+![Zeitleiste und Export](docs/bilder/3-timeline.png)
 
 ## Stimmen kommen von
 
