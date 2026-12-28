@@ -1,0 +1,8 @@
+import {mount} from '@vue/test-utils';
+import {describe,it,expect} from 'vitest';
+import ResizeHandle from './ResizeHandle.vue';
+function pointer(type:string,x:number) {const e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperties(e,{clientX:{value:x},button:{value:0}});return e;}
+describe('Breite verschieben',()=>{
+ it('drags both directions with bounds and restores the original width on Escape',()=>{const wrapper=mount(ResizeHandle,{props:{modelValue:290,min:220,max:560,reverse:true,label:'Regie'}});wrapper.element.dispatchEvent(pointer('pointerdown',500));window.dispatchEvent(pointer('pointermove',400));expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([390]);window.dispatchEvent(pointer('pointermove',0));expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([560]);window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([290]);window.dispatchEvent(pointer('pointermove',450));expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([290]);wrapper.unmount();expect(document.documentElement.classList.contains('resizing-panels')).toBe(false);});
+ it('supports keyboard resizing and announces the width',async()=>{const wrapper=mount(ResizeHandle,{props:{modelValue:240,min:160,max:480,label:'Projekte'}});await wrapper.trigger('keydown',{key:'ArrowRight',shiftKey:true});expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([280]);await wrapper.trigger('keydown',{key:'Home'});expect(wrapper.emitted('update:modelValue')!.slice(-1)[0]).toEqual([160]);expect(wrapper.attributes('aria-valuenow')).toBe('240');wrapper.unmount();});
+});

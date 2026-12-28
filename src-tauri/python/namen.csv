@@ -1,0 +1,16 @@
+# ============================================================
+#  Namen-Tabelle   --   Sprecher & Geschlecht
+#  Semikolon-getrennt.  Zeilen mit # sind Kommentar.
+#
+#  Format:   Name;Geschlecht                      (Geschlecht: maennlich / weiblich)
+#  oder:     Schluessel;Anzeigename;Geschlecht    (Anzeigename optional)
+#
+#  Eine Zeile mit dem Schluessel "Ich" setzt den Ich-Erzaehler:
+#      Ich;Sonja;weiblich
+#  (nur wenn der Text in der Ich-Form geschrieben ist)
+# ============================================================
+
+# --- Ich-Erzaehler (bei Bedarf einkommentieren + anpassen) ---
+# Ich;Sonja;weiblich
+
+# --- Figuren ---

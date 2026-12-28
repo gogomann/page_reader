@@ -1,0 +1,27 @@
+export interface ProviderPreset { id: string; name: string; baseUrl: string; model: string; local?: boolean; keyUrl: string; docsUrl: string; hint: string; voice?: string }
+// Endpoint defaults checked against official provider documentation, 2026-10-11.
+export const llmPresets: ProviderPreset[] = [
+  { id: 'openai', name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: '', keyUrl: 'https://platform.openai.com/api-keys', docsUrl: 'https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create', hint: 'API-Key eintragen, Modelle laden und ein Textmodell auswählen. Ein ChatGPT-Abo enthält keinen API-Key.' },
+  { id: 'anthropic', name: 'Anthropic · Claude', baseUrl: 'https://api.anthropic.com/v1', model: '', keyUrl: 'https://platform.claude.com/settings/keys', docsUrl: 'https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk', hint: 'Claude-API-Key verwenden. Chat-Kompatibilitätsendpunkt; falls Modellliste nicht unterstützt wird, Modell-ID aus der Claude-Konsole übernehmen.' },
+  { id: 'google', name: 'Google · Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-3.8-flash', keyUrl: 'https://aistudio.google.com/apikey', docsUrl: 'https://ai.google.dev/gemini-api/docs/openai', hint: 'API-Key aus Google AI Studio. Modellvorgabe aus der Dokumentation; Verfügbarkeit mit deinem Konto prüfen.' },
+  { id: 'xai', name: 'xAI · Grok', baseUrl: 'https://api.x.ai/v1', model: '', keyUrl: 'https://console.x.ai/', docsUrl: 'https://docs.x.ai/developers/rest-api-reference/inference/models', hint: 'API-Key aus der xAI-Konsole. Modelle laden und ein verfügbares Grok-Textmodell auswählen.' },
+  { id: 'mistral', name: 'Mistral AI', baseUrl: 'https://api.mistral.ai/v1', model: 'mistral-small-latest', keyUrl: 'https://console.mistral.ai/', docsUrl: 'https://docs.mistral.ai/resources/migration-guides', hint: 'API-Key aus der Mistral-Konsole. Modelle können direkt geladen werden.' },
+  { id: 'deepseek', name: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', model: '', keyUrl: 'https://platform.deepseek.com/api_keys', docsUrl: 'https://api-docs.deepseek.com/', hint: 'API-Key eintragen und ein verfügbares Chatmodell laden.' },
+  { id: 'groq', name: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', model: '', keyUrl: 'https://console.groq.com/keys', docsUrl: 'https://console.groq.com/docs/openai', hint: 'API-Key aus der Groq-Konsole. Modelle laden, um ein aktuell verfügbares Textmodell auszuwählen.' },
+  { id: 'openrouter', name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: '', keyUrl: 'https://openrouter.ai/settings/keys', docsUrl: 'https://openrouter.ai/docs/api/api-reference/models/get-models', hint: 'Ein Zugang für verschiedene Modellanbieter. Modelle laden; Modell-IDs enthalten meist den Anbieternamen.' },
+  { id: 'lmstudio', name: 'LM Studio · lokal', baseUrl: 'http://localhost:1234/v1', model: '', local: true, keyUrl: '', docsUrl: 'https://lmstudio.ai/docs/developer/core/server', hint: 'In LM Studio ein Modell laden und den lokalen Server starten. Anschließend hier „Modelle laden“ wählen.' },
+  { id: 'ollama', name: 'Ollama · lokal', baseUrl: 'http://localhost:11434/v1', model: '', local: true, keyUrl: '', docsUrl: 'https://docs.ollama.com/api/openai-compatibility', hint: 'Ollama starten und ein Modell installieren. Hier kannst du installierte Modelle laden.' },
+  { id: 'custom', name: 'Eigener Anbieter', baseUrl: '', model: '', keyUrl: '', docsUrl: '', hint: 'Für einen eigenen OpenAI-kompatiblen Server. API-Basis-URL und Modell selbst eintragen.' },
+];
+export const ttsPresets: ProviderPreset[] = [
+  { id: 'openai', name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini-tts', voice: 'alloy', keyUrl: 'https://platform.openai.com/api-keys', docsUrl: 'https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create', hint: 'Modell und Beispielstimme sind vorbereitet. Zugangsdaten werden getrennt vom LLM-Anbieter gespeichert.' },
+  { id: 'openrouter', name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: '', voice: '', keyUrl: 'https://openrouter.ai/settings/keys', docsUrl: 'https://openrouter.ai/docs/guides/overview/multimodal/tts', hint: 'Sprachmodelle und modellabhängige Stimmen aus dem OpenRouter-Katalog laden.' },
+  { id: 'elevenlabs', name: 'ElevenLabs', baseUrl: 'https://api.elevenlabs.io/v1', model: 'eleven_multilingual_v2', voice: '', keyUrl: 'https://elevenlabs.io/app/settings/api-keys', docsUrl: 'https://elevenlabs.io/docs/api-reference/text-to-speech/convert', hint: 'API-Key und die Voice-ID einer Stimme aus deinem ElevenLabs-Konto eintragen.' },
+  { id: 'custom', name: 'Eigener TTS-Anbieter', baseUrl: '', model: '', voice: '', keyUrl: '', docsUrl: '', hint: 'Vorgaben für einen späteren TTS-Adapter hinterlegen.' },
+];
+export const themes = [
+  { id: 'paper', name: 'Papier', description: 'Warmes Papier, ruhiges Grün', paper: '#faf9f5', ink: '#303a36', accent: '#375e4b' },
+  { id: 'light', name: 'Klar', description: 'Helles Weiß, tiefes Blau', paper: '#ffffff', ink: '#233344', accent: '#2d577a' },
+  { id: 'dark', name: 'Nacht', description: 'Dunkle Flächen, weiches Licht', paper: '#202622', ink: '#e0e6db', accent: '#a5c791' },
+] as const;
+export function presetFor(baseUrl: string, presets = llmPresets) { return presets.find(p => p.id !== 'custom' && p.baseUrl.replace(/\/$/, '') === baseUrl.replace(/\/$/, '')) ?? presets.find(p => p.id === 'custom')!; }

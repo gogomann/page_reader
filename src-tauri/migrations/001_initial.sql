@@ -1,0 +1,11 @@
+CREATE TABLE projects (id TEXT PRIMARY KEY, name TEXT NOT NULL, schema_version INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE source_files (id TEXT PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT NOT NULL, mime TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE documents (id TEXT PRIMARY KEY, source_file_id TEXT NOT NULL REFERENCES source_files(id), title TEXT NOT NULL, original_text TEXT NOT NULL, original_text_hash TEXT NOT NULL, working_text TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE text_operations (id TEXT PRIMARY KEY, document_id TEXT NOT NULL REFERENCES documents(id), actor TEXT NOT NULL CHECK(actor = 'manual'), kind TEXT NOT NULL CHECK(kind = 'edit'), old_text TEXT NOT NULL, new_text TEXT NOT NULL, revision INTEGER NOT NULL, timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(document_id, revision));
+CREATE TRIGGER protect_original BEFORE UPDATE OF original_text, original_text_hash, source_file_id ON documents BEGIN SELECT RAISE(ABORT, 'Original is immutable'); END;
+CREATE TRIGGER protect_source_update BEFORE UPDATE ON source_files BEGIN SELECT RAISE(ABORT, 'Source is immutable'); END;
+CREATE TRIGGER protect_source_delete BEFORE DELETE ON source_files BEGIN SELECT RAISE(ABORT, 'Source is immutable'); END;
+CREATE TRIGGER protect_document_delete BEFORE DELETE ON documents BEGIN SELECT RAISE(ABORT, 'Original is immutable'); END;
+CREATE TRIGGER protect_history_update BEFORE UPDATE ON text_operations BEGIN SELECT RAISE(ABORT, 'History is immutable'); END;
+CREATE TRIGGER protect_history_delete BEFORE DELETE ON text_operations BEGIN SELECT RAISE(ABORT, 'History is immutable'); END;
+PRAGMA user_version = 1;
